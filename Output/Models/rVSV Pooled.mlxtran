@@ -1,0 +1,118 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='../../../Data/Processed/Prevac_rVSV_pooled.csv'}
+delimiter = comma
+header={patid, real_time, anti_ebov_gp_igg_log, flag_lloq, ab_baseline_log, ab0_L0, ab_baseline, time_boost, sex, age, lbb_hiv_result, site_id, countryid, bmi, z_score, cov_ab0, cov_ab0_yn, age_class}
+
+[CONTENT]
+patid = {use=identifier}
+real_time = {use=time}
+anti_ebov_gp_igg_log = {use=observation, type=continuous}
+flag_lloq = {use=censored}
+ab_baseline_log = {use=regressor}
+ab0_L0 = {use=regressor}
+ab_baseline = {use=regressor}
+time_boost = {use=regressor}
+sex = {use=covariate, type=categorical}
+age = {use=covariate, type=continuous}
+lbb_hiv_result = {use=covariate, type=categorical}
+site_id = {use=covariate, type=categorical}
+countryid = {use=covariate, type=categorical}
+bmi = {use=covariate, type=continuous}
+z_score = {use=covariate, type=continuous}
+cov_ab0 = {use=covariate, type=continuous}
+cov_ab0_yn = {use=covariate, type=categorical}
+age_class = {use=covariate, type=categorical}
+
+<MODEL>
+
+[COVARIATE]
+input = {age, bmi, cov_ab0, z_score, age_class, countryid, cov_ab0_yn, lbb_hiv_result, sex, site_id}
+
+age_class = {type=categorical, categories={'1', '2', '3', '4'}}
+countryid = {type=categorical, categories={'1', '2', '3', '5'}}
+cov_ab0_yn = {type=categorical, categories={'0', '1'}}
+lbb_hiv_result = {type=categorical, categories={'0', '1'}}
+sex = {type=categorical, categories={'1', '2'}}
+site_id = {type=categorical, categories={'1', '2', '3', '4', '5', '6'}}
+
+[INDIVIDUAL]
+input = {F_mu_LS_pop, delta_Ab_pop, delta_L_pop, delta_S_pop, delta_V1_pop, delta_V2_pop, k_L1_pop, omega_k_L1, k_L2_pop, k_S1_pop, omega_k_S1, k_S2_pop, omega_k_S2, v_pop, omega_v, sex, beta_k_L1_sex_2, age_class, beta_v_age_class_2, beta_v_age_class_3, beta_v_age_class_4, countryid, beta_v_countryid_2, beta_v_countryid_3, beta_v_countryid_5}
+
+sex = {type=categorical, categories={'1', '2'}}
+age_class = {type=categorical, categories={'1', '2', '3', '4'}}
+countryid = {type=categorical, categories={'1', '2', '3', '5'}}
+
+DEFINITION:
+F_mu_LS = {distribution=logNormal, typical=F_mu_LS_pop, no-variability}
+delta_Ab = {distribution=logNormal, typical=delta_Ab_pop, no-variability}
+delta_L = {distribution=logNormal, typical=delta_L_pop, no-variability}
+delta_S = {distribution=logNormal, typical=delta_S_pop, no-variability}
+delta_V1 = {distribution=logNormal, typical=delta_V1_pop, no-variability}
+delta_V2 = {distribution=logNormal, typical=delta_V2_pop, no-variability}
+k_L1 = {distribution=logNormal, typical=k_L1_pop, covariate=sex, coefficient={0, beta_k_L1_sex_2}, sd=omega_k_L1}
+k_L2 = {distribution=logNormal, typical=k_L2_pop, no-variability}
+k_S1 = {distribution=logNormal, typical=k_S1_pop, sd=omega_k_S1}
+k_S2 = {distribution=logNormal, typical=k_S2_pop, sd=omega_k_S2}
+v = {distribution=logNormal, typical=v_pop, covariate={age_class, countryid}, coefficient={{0, beta_v_age_class_2, beta_v_age_class_3, beta_v_age_class_4}, {0, beta_v_countryid_2, beta_v_countryid_3, beta_v_countryid_5}}, sd=omega_v}
+
+[LONGITUDINAL]
+input = {a}
+
+file = '../../../Code/Models mlxtran code/Biphasic replicative boosted.txt'
+
+DEFINITION:
+anti_ebov_gp_igg_log = {distribution=normal, prediction=log_Ab, errorModel=constant(a)}
+
+<FIT>
+data = 'anti_ebov_gp_igg_log'
+model = anti_ebov_gp_igg_log
+
+<PARAMETER>
+F_mu_LS_pop = {value=1, method=FIXED}
+a = {value=1, method=MLE}
+beta_k_L1_sex_2 = {value=0, method=MLE}
+beta_v_age_class_2 = {value=0, method=MLE}
+beta_v_age_class_3 = {value=0, method=MLE}
+beta_v_age_class_4 = {value=0, method=MLE}
+beta_v_countryid_2 = {value=0, method=MLE}
+beta_v_countryid_3 = {value=0, method=MLE}
+beta_v_countryid_5 = {value=0, method=MLE}
+delta_Ab_pop = {value=0.029, method=FIXED}
+delta_L_pop = {value=0.0002, method=FIXED}
+delta_S_pop = {value=0.075, method=FIXED}
+delta_V1_pop = {value=0.1, method=FIXED}
+delta_V2_pop = {value=5, method=FIXED}
+k_L1_pop = {value=0.2552558, method=MLE}
+k_L2_pop = {value=15.0053, method=MLE}
+k_S1_pop = {value=1.00183, method=MLE}
+k_S2_pop = {value=2007.51, method=MLE}
+omega_k_L1 = {value=1.85618652026976, method=MLE}
+omega_k_S1 = {value=1.92717643593134, method=MLE}
+omega_k_S2 = {value=1.76602497183818, method=MLE}
+omega_v = {value=1.7412527740855, method=MLE}
+v_pop = {value=1, method=FIXED}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(run = false,method = StochasticApproximation)
+logLikelihood(run = false,method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'rVSV Pooled'
+
+POPULATION:
+variability = firstStage
+
+INDIVIDUAL:
+miniterations = 100
+

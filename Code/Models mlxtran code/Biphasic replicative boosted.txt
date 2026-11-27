@@ -1,0 +1,43 @@
+DESCRIPTION: Biphasic Replicative model with Vaccine separated in two compartments Inoculum and Replicate, a booster dose of vaccine and initial differenciation parameters estimated
+
+[LONGITUDINAL]
+input={delta_V1, delta_V2, k_S1, k_S2, delta_S, k_L1, k_L2, delta_L, v, F_mu_LS, delta_Ab, Ab_baseline_log, Ab0_L0, Ab_baseline, t_boost}
+
+Ab_baseline_log = {use=regressor}
+Ab0_L0 = {use=regressor}
+Ab_baseline = {use=regressor}
+t_boost = {use=regressor}
+
+EQUATION:
+
+odeType = stiff
+
+I_0 = 1
+R_0 = 0
+S_0 = 0
+L_0 = (delta_Ab *  Ab0_L0)/(v *  F_mu_LS)
+Ab_0 = 10^Ab_baseline_log
+
+if t <= t_boost
+    ti=t
+    delta_Vi = delta_V1
+    k_Si = k_S1
+    k_Li  = k_L1
+  else
+    ti = t - t_boost
+    delta_Vi = delta_V2
+    k_Si = k_S2
+    k_Li  = k_L2
+end
+
+I = I_0 * exp(-delta_Vi*ti)
+ddt_R = I - delta_Vi * R
+ddt_S = k_Si * (I+R) - delta_S * S
+ddt_L = k_Li * (I+R) - delta_L * L
+ddt_Ab = v*(F_mu_LS * L +S) - delta_Ab * Ab
+
+log_Ab = log10(max(1e-3, Ab))
+
+
+OUTPUT:
+output = {log_Ab}
