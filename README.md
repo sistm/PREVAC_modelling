@@ -10,7 +10,6 @@ Date : 2026-11-27\
 ### 1. Code
 #### Estimation scripts
 Ad26-MVA and rVSV files to build the model. \
-Simulation : \
- 1. IC95 calculation profiles.R 
+Simulation :
 
 [ongoing]
