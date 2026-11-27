@@ -1,0 +1,8 @@
+parameter,covariate,statistics,p-value,test
+k_L1,beta_k_L1_sex_2,11.5551,<2.2e-16,t-Test
+v,beta_v_age_class_2,10.0201,<2.2e-16,t-Test
+v,beta_v_age_class_3,8.86052,<2.2e-16,t-Test
+v,beta_v_age_class_4,8.10678,1.29243e-15,t-Test
+v,beta_v_countryid_2,6.56097,7.98842e-11,t-Test
+v,beta_v_countryid_3,3.00055,0.00275159,t-Test
+v,beta_v_countryid_5,11.9431,<2.2e-16,t-Test
