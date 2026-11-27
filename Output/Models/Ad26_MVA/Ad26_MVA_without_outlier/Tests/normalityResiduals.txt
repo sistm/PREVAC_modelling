@@ -1,0 +1,4 @@
+residuals,statistics,p-value,test
+IWRES_anti_ebov_gp_igg_log,0.98163,<2.2e-16,Shapiro-Wilk
+PWRES_anti_ebov_gp_igg_log,0.97166,<2.2e-16,Shapiro-Wilk
+NPDE_anti_ebov_gp_igg_log,0.990952,<2.2e-16,Shapiro-Wilk

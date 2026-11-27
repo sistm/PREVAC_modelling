@@ -1,0 +1,10 @@
+parameter,covariate,statistics,p-value,test
+k_S2,beta_k_S2_age_class_2,3.02669,0.00255313,t-Test
+k_S2,beta_k_S2_age_class_3,8.62759,<2.2e-16,t-Test
+k_S2,beta_k_S2_age_class_4,12.3774,<2.2e-16,t-Test
+v,beta_v_age_class_2,9.44421,<2.2e-16,t-Test
+v,beta_v_age_class_3,10.7313,<2.2e-16,t-Test
+v,beta_v_age_class_4,14.068,<2.2e-16,t-Test
+v,beta_v_countryid_2,0.577695,0.563636,t-Test
+v,beta_v_countryid_3,-3.90147,0.000103827,t-Test
+v,beta_v_countryid_5,10.0872,<2.2e-16,t-Test

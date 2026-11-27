@@ -1,0 +1,6 @@
+prediction,empirical_median,empirical_lower,empirical_upper,theoretical_median,theoretical_lower,theoretical_upper,theoretical_median_piLower,theoretical_median_piUpper,theoretical_lower_piLower,theoretical_lower_piUpper,theoretical_upper_piLower,theoretical_upper_piUpper,split
+-2,0.0275008,-1.21176,1.33807,0,-1.28155,1.28155,-0.103112,0.103112,-1.41728,-1.14583,1.14583,1.41728,All
+2.04305,-0.0090799,-1.17354,0.703079,0,-1.28155,1.28155,-0.0515561,0.0515561,-1.34941,-1.21369,1.21369,1.34941,All
+2.62321,-0.0298347,-0.863001,0.858777,0,-1.28155,1.28155,-0.043464,0.043464,-1.33876,-1.22434,1.22434,1.33876,All
+3.1755,0,-1.17918,1.07338,0,-1.28155,1.28155,-0.0538426,0.0538426,-1.35242,-1.21068,1.21068,1.35242,All
+3.98717,0.235413,-0.803019,1.26009,0,-1.28155,1.28155,-0.065767,0.065767,-1.36812,-1.19498,1.19498,1.36812,All

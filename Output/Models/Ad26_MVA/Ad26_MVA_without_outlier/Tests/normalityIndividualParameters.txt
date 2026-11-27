@@ -1,0 +1,5 @@
+parameter,statistics,p-value,test
+k_S1,0.995315,0.0165583,Shapiro-Wilk
+k_S2,0.0371057,0.998351,Kolmogorov-Smirnov
+k_L1,0.998344,0.662484,Shapiro-Wilk
+v,0.0310844,0.999932,Kolmogorov-Smirnov

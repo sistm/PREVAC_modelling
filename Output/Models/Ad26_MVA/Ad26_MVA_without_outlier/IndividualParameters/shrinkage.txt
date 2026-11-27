@@ -1,0 +1,13 @@
+parameters,shrinkage_mode,shrinkage_mean,shrinkage_condDist
+delta_V1,nan,nan,nan
+delta_V2,nan,nan,nan
+k_S1,32.7484,31.2474,-2.55901
+k_S2,30.7543,29.5272,0.0140692
+delta_S1,nan,nan,nan
+delta_S2,nan,nan,nan
+k_L1,53.6427,51.9361,1.66345
+k_L2,nan,nan,nan
+delta_L,nan,nan,nan
+v,22.9788,21.4299,-0.768768
+F_mu_LS,nan,nan,nan
+delta_Ab,nan,nan,nan

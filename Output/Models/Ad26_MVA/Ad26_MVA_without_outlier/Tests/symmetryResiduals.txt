@@ -1,0 +1,4 @@
+residuals,statistics,p-value,test
+IWRES_anti_ebov_gp_igg_log,-3.50522,0.000456231,Symmetry
+PWRES_anti_ebov_gp_igg_log,0.873743,0.382258,Symmetry
+NPDE_anti_ebov_gp_igg_log,-0.66157,0.508247,Symmetry

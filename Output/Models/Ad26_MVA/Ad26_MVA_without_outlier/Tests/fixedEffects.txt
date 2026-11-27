@@ -1,0 +1,10 @@
+parameter,statistics(sa),p-value(sa)
+beta_k_S2_age_class_2,1.73641,0.0825
+beta_k_S2_age_class_3,5.56767,2.58e-08
+beta_k_S2_age_class_4,8.29131,2.22e-16
+beta_v_age_class_2,7.8914,2.89e-15
+beta_v_age_class_3,9.16985,<2.2e-16
+beta_v_age_class_4,11.6277,<2.2e-16
+beta_v_countryid_2,0.0894466,0.929
+beta_v_countryid_3,4.31481,1.6e-05
+beta_v_countryid_5,8.27679,2.22e-16
