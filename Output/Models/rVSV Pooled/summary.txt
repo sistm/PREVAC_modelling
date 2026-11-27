@@ -1,0 +1,153 @@
+********************************************************************************
+*                           rVSV Pooled.mlxtran                                *
+*                            at                                                *
+*                           Monolix version : 2024R1                           *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+delta_V1_pop       :                   0.1
+delta_V2_pop       :                     5
+k_S1_pop           :                 0.707    0.0301      4.26      0.65     0.768
+k_S2_pop           :              1.48e+03      67.1      4.53  1.36e+03  1.62e+03
+delta_S_pop        :                 0.075
+k_L1_pop           :                 0.155    0.0072      4.63     0.142      0.17
+beta_k_L1_sex_2    :                 0.359    0.0536        15     0.253     0.464
+k_L2_pop           :                  12.2      3.05      24.9      7.66      19.5
+delta_L_pop        :                0.0002
+v_pop              :                     1
+beta_v_age_class_2 :                 0.351    0.0528      15.1     0.247     0.454
+beta_v_age_class_3 :                 0.345    0.0525      15.2     0.242     0.448
+beta_v_age_class_4 :                 0.379    0.0561      14.8     0.269     0.489
+beta_v_countryid_2 :                 0.256    0.0548      21.4     0.149     0.364
+beta_v_countryid_3 :                0.0821    0.0505      61.5   -0.0169     0.181
+beta_v_countryid_5 :                 0.391    0.0503      12.9     0.292     0.489
+F_mu_LS_pop        :                     1
+delta_Ab_pop       :                 0.029
+
+Standard Deviation of the Random Effects -
+omega_k_S1         :                 0.733    0.0361      4.93     0.665     0.807
+omega_k_S2         :                 0.452    0.0492      10.9     0.366     0.558
+omega_k_L1         :                 0.608    0.0315      5.19     0.549     0.673
+omega_v            :                 0.487    0.0231      4.74     0.444     0.534
+
+Error Model Parameters -------------------
+a                  :                  0.25   0.00216     0.867     0.245     0.254
+
+Elapsed time (seconds):    7e+02
+CPU time     (seconds):  8.4e+03
+Exploratory phase iterations:      252 (Autostop)
+Smoothing phase iterations:        200 (Stopped at the maximum number of iterations)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                     min            Q1        median            Q3           max  shrinkage(%)
+delta_V1 :           0.1           0.1           0.1           0.1           0.1           nan
+delta_V2 :             5             5             5             5             5           nan
+k_S1     :          0.21         0.596         0.786          1.06          21.8          32.8
+k_S2     :           686      1.55e+03      1.63e+03      1.71e+03      3.48e+03          67.4
+delta_S  :         0.075         0.075         0.075         0.075         0.075           nan
+k_L1     :        0.0494         0.152           0.2          0.27         0.827          34.1
+k_L2     :          12.2          12.2          12.2          12.2          12.2           nan
+delta_L  :        0.0002        0.0002        0.0002        0.0002        0.0002           nan
+v        :         0.359           1.1          1.49          1.97          5.54            29
+F_mu_LS  :             1             1             1             1             1           nan
+delta_Ab :         0.029         0.029         0.029         0.029         0.029           nan
+
+Elapsed time (seconds):  1.5e+02
+CPU time     (seconds):  1.7e+03
+Iterations:      131 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                     min            Q1        median            Q3           max  shrinkage(%)
+delta_V1 :           0.1           0.1           0.1           0.1           0.1           nan
+delta_V2 :             5             5             5             5             5           nan
+k_S1     :         0.193          0.55         0.727         0.977          19.6          33.2
+k_S2     :           665      1.48e+03      1.48e+03      1.48e+03      3.21e+03          69.3
+delta_S  :         0.075         0.075         0.075         0.075         0.075           nan
+k_L1     :        0.0471         0.135         0.176         0.239         0.823          35.9
+k_L2     :          12.2          12.2          12.2          12.2          12.2           nan
+delta_L  :        0.0002        0.0002        0.0002        0.0002        0.0002           nan
+v        :         0.351          1.07          1.46           1.9          5.09          29.8
+F_mu_LS  :             1             1             1             1             1           nan
+delta_Ab :         0.029         0.029         0.029         0.029         0.029           nan
+
+Elapsed time (seconds):      8.2
+CPU time     (seconds):  1.8e+02
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+          k_S1_pop         1
+          k_S2_pop   0.37518         1
+          k_L1_pop   0.30848   0.30209         1
+   beta_k_L1_sex_2  0.012285 0.0013389  -0.55883         1
+          k_L2_pop    0.2412   0.11958  -0.19823  0.068149         1
+beta_v_age_class_2   -0.1888  -0.14686  -0.19366  0.023754 -0.020381         1
+beta_v_age_class_3  -0.18941  -0.13097  -0.15952 -0.020573 -0.030474   0.19531         1
+beta_v_age_class_4  -0.27317  -0.21373  -0.20788 -0.032553 -0.049577   0.18932   0.19353         1
+beta_v_countryid_2  -0.28804   -0.2302  -0.25166 -0.023894 -0.067215  -0.10137  -0.10527  -0.03588         1
+beta_v_countryid_3  -0.34667  -0.29282  -0.36817  0.070962 -0.066082  -0.12055  -0.12415  0.022328   0.28211         1
+beta_v_countryid_5  -0.32481  -0.24787  -0.29006 0.0023807 -0.060374 -0.079921  -0.10166  -0.10982   0.26091   0.29458         1
+        omega_k_S1    -0.255 -0.036595  0.072502 -0.041119 -0.085774 0.0054679  0.015922   0.10793 -0.033553  -0.10271   0.04874         1
+        omega_k_S2   0.11579 0.0084899  0.094382  0.016431 -0.044056  -0.02026  -0.03412  -0.11604 -0.058547 -0.055958 -0.096735 -0.082528         1
+        omega_k_L1   -0.1366 -0.070597  -0.11167-0.0091085  0.083135 -0.017455 -0.012526 0.0028311  0.035608   0.10366   0.03303   0.19768 -0.044873         1
+           omega_v   0.14069  0.080013-0.0072957  0.054897  0.054072-0.0011461 0.0015032 -0.032179 -0.012234 -0.029877 -0.035603  -0.34776-0.0063538  -0.49964         1
+                 a0.00086843 0.0045988 0.0067848-0.0018349  0.012694 0.0034385 0.0042058-0.00042351 0.0034429  0.013716-0.0055321 -0.093316 -0.081641 -0.082896  0.020351         1
+
+                               min       max   max/min
+Eigen values           :      0.19       2.7        14
+
+Elapsed time (seconds):       92
+CPU time     (seconds):  1.2e+03
+Iterations:       50 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :        5105.23
+Akaike Information Criteria               (AIC) :        5137.23
+Corrected Bayesian Information Criteria  (BICc) :        5229.24
+Bayesian Information Criteria             (BIC) :        5218.47
+
+Elapsed time                          (seconds) :         680.73
+CPU time                              (seconds) :        7320.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 1.606
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 1185
+Number of observations (anti_ebov_gp_igg_log): 10216
+Number of doses: 0
+
